@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus // Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Full-screen white-cyan light surge overlay -->
+  <div class="flash-overlay" id="flash-overlay"></div>
+
+  <!-- Login Card -->
+  <main class="stage" id="login-stage">
+    <div class="login-card" id="login-card">
+      <div class="card-glare"></div>
+
+      <header class="card-header">
+        <span class="badge">VHTECH </span>
+        <h1>HARSHAL WORLD</h1>
+      </header>
+
+      <form id="login-form" novalidate>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@domain.com"
+              autocomplete="email"
+              required
+            />
+            <span class="focus-line"></span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">
+              SHOW
+            </button>
+            <span class="focus-line"></span>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="remember" />
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <p class="status-msg" id="status-msg" role="alert"></p>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span>SIGN IN</span>
+        </button>
+      </form>
+
+      <footer class="card-footer">
+        <p>Don't have an account? <a href="#">Create one</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Destination Page Revealed After Light Flash -->
+  <section class="dashboard-view" id="dashboard-view" aria-hidden="true">
+    <div class="dashboard-box">
+      <span class="badge">SESSION ACTIVE</span>
+      <h2>WELCOME TO NEXUS</h2>
+      <p id="welcome-user">Authenticated</p>
+      <button type="button" class="logout-btn" id="logout-btn">DISCONNECT</button>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
