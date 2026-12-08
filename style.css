@@ -1,4 +1,4 @@
- :root {
+:root {
   --bg: #04060e;
   --cyan: #00f5ff;
   --electric: #0099ff;
@@ -156,14 +156,144 @@ body {
   margin-bottom: 10px;
 }
 
+/* HARSHAL WORLD Orbit & HUD Animation */
+.title-orbit {
+  position: relative;
+  display: inline-block;
+  padding: 14px 24px;
+  margin-top: 4px;
+}
+
+.title-orbit::before,
+.title-orbit::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cyan);
+  pointer-events: none;
+}
+
+.title-orbit::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 6px;
+  animation: bracketPulseTop 2.6s ease-in-out infinite;
+}
+
+.title-orbit::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 6px;
+  border-color: var(--magenta);
+  animation: bracketPulseBottom 2.6s ease-in-out infinite 1.3s;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: -6px 10px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 245, 255, 0.24) 0%,
+    rgba(255, 42, 133, 0.12) 48%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  z-index: -1;
+  animation: auraBreath 3.2s ease-in-out infinite;
+}
+
+.orbit-scanner {
+  position: absolute;
+  bottom: 2px;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+  background-size: 200% 100%;
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--cyan);
+  animation: laserSweep 2.8s linear infinite;
+}
+
 .card-header h1 {
   font-family: 'Orbitron', sans-serif;
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  background: linear-gradient(90deg, #ffffff 15%, var(--cyan) 55%, var(--magenta) 95%);
+  background: linear-gradient(
+    110deg,
+    #ffffff 10%,
+    var(--cyan) 35%,
+    var(--magenta) 55%,
+    #ffffff 75%,
+    var(--cyan) 95%
+  );
+  background-size: 240% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(0, 245, 255, 0.35));
+  animation: textShimmer 4.5s linear infinite;
+}
+
+@keyframes bracketPulseTop {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.95;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.45);
+  }
+  50% {
+    transform: translate(-3px, -3px);
+    opacity: 0.45;
+    box-shadow: 0 0 2px rgba(0, 245, 255, 0.1);
+  }
+}
+
+@keyframes bracketPulseBottom {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.95;
+    box-shadow: 0 0 10px rgba(255, 42, 133, 0.45);
+  }
+  50% {
+    transform: translate(3px, 3px);
+    opacity: 0.45;
+    box-shadow: 0 0 2px rgba(255, 42, 133, 0.1);
+  }
+}
+
+@keyframes auraBreath {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes laserSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes textShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 240% center;
+  }
 }
 
 .input-group {

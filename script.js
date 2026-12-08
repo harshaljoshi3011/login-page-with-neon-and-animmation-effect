@@ -1,4 +1,4 @@
- const canvas = document.getElementById('bg-canvas');
+const canvas = document.getElementById('bg-canvas');
 const loginStage = document.getElementById('login-stage');
 const card = document.getElementById('login-card');
 
